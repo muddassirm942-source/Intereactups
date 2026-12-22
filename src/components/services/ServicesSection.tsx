@@ -92,7 +92,7 @@ const SERVICE_ROWS: ServiceIndexItem[] = [
     id: 'corporate-collaborations',
     index: '07',
     title: 'Corporate Collaborations & Competitions',
-    tag: 'PAN-INDIA TRACK',
+    tag: 'Pan-India track',
     description: 'Custom corporate collaborations, case leagues & managed competitions.',
     imageId: 'service-07',
     desktopSrc: '/services/service-07.webp',
@@ -237,22 +237,22 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-14">
           {/* Left Column (~40% width, sticky at 96px on desktop) */}
           <div className={`${styles.stickyColumn} w-full lg:w-[40%]`}>
-            <span className="font-[Montserrat] text-[12px] font-extrabold uppercase tracking-[0.12em] text-[var(--color-tertiary)]">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--color-tertiary)]">
               Services
             </span>
-            <h2 className={`${styles.displayHeading} mt-3 uppercase`}>
+            <h2 className={`${styles.displayHeading} mt-3`}>
               Services
             </h2>
             <p className="mt-5 max-w-[44ch] text-[16px] leading-[1.65] text-[var(--color-secondary)]">
               From conquering stage fear and financial valuation to live industry projects and
-              global exchanges—every initiative is built for holistic growth.
+              global exchanges, every initiative is built for holistic growth.
             </p>
             <div className="mt-6 hidden lg:flex items-baseline gap-3">
-              <span className="font-[Montserrat] text-[42px] font-black leading-none tracking-tight text-[var(--color-tertiary)] tabular-nums">
+              <span className="font-[var(--font-display)] text-[42px] font-bold leading-none tracking-tight text-[var(--color-tertiary)] tabular-nums">
                 {displayIndex}
               </span>
               <span className="font-mono text-[12px] uppercase tracking-widest text-[var(--color-muted)]">
-                / 0{SERVICE_ROWS.length} Active Index
+                / 0{SERVICE_ROWS.length} Active index
               </span>
             </div>
           </div>
@@ -274,9 +274,6 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   key={row.id}
                   data-service-row={row.id}
                   className={styles.row}
-                  onMouseEnter={() => {
-                    if (isDesktop) setOpenId(row.id);
-                  }}
                 >
                   <button
                     ref={(el) => {

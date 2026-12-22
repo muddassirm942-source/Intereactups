@@ -25,9 +25,9 @@ function readInitialTheme(): ThemeMode {
     } catch {
       // ignore storage errors
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    return 'dark';
   }
-  return 'light';
+  return 'dark';
 }
 
 function applyDocumentTheme(mode: ThemeMode) {

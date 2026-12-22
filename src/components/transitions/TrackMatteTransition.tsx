@@ -16,7 +16,7 @@ interface TrackMatteTransitionProps {
  * Between major sections, an animated geometric CSS clip-path / SVG matte band
  * sweeps with scroll progress like a video-editing luma matte wipe.
  */
-export function TrackMatteTransition({ label, accent = 'navy' }: TrackMatteTransitionProps) {
+export function TrackMatteTransition({ label }: TrackMatteTransitionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const matteRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
@@ -27,35 +27,42 @@ export function TrackMatteTransition({ label, accent = 'navy' }: TrackMatteTrans
       const container = containerRef.current;
       const matte = matteRef.current;
       const text = textRef.current;
-      if (!container || !matte || !text || reduced) return;
+      if (!container || !matte || !text) return;
+
+      if (reduced) {
+        gsap.set(matte, { xPercent: 0, opacity: 1 });
+        gsap.set(text, { x: 0, opacity: 1 });
+        return;
+      }
 
       gsap.fromTo(
         matte,
-        { clipPath: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)' },
+        { xPercent: -100, opacity: 0.7 },
         {
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+          xPercent: 0,
+          opacity: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: container,
-            start: 'top 92%',
-            end: 'top 38%',
-            scrub: 0.6,
+            start: 'top 95%',
+            end: 'top 42%',
+            scrub: 0.45,
           },
         }
       );
 
       gsap.fromTo(
         text,
-        { x: -32, opacity: 0.35 },
+        { x: -28, opacity: 0.6 },
         {
           x: 0,
           opacity: 1,
           ease: 'none',
           scrollTrigger: {
             trigger: container,
-            start: 'top 92%',
-            end: 'top 40%',
-            scrub: 0.6,
+            start: 'top 95%',
+            end: 'top 42%',
+            scrub: 0.45,
           },
         }
       );
@@ -63,17 +70,17 @@ export function TrackMatteTransition({ label, accent = 'navy' }: TrackMatteTrans
     { scope: containerRef, dependencies: [reduced] }
   );
 
-  const bgClass = accent === 'purple' ? 'bg-[#5B21B6]' : 'bg-[#0F172A]';
-
+  // Dark strip stays dark in both Morning and Evening themes
   return (
     <div
       ref={containerRef}
+      data-track-matte="true"
       aria-hidden="true"
-      className="theme-surface relative h-14 w-full overflow-hidden border-y-2 border-[var(--color-border-strong)] bg-[var(--color-neutral)]"
+      className="relative h-12 w-full overflow-hidden border-y border-white/10 bg-[#18181B]"
     >
       <div
         ref={matteRef}
-        className={`absolute inset-0 flex items-center ${bgClass} text-white`}
+        className="absolute inset-0 flex items-center bg-[#111113] text-[#F4F4F5] will-change-transform"
       >
         <div
           ref={textRef}

@@ -196,10 +196,20 @@ export function IntroTransition({
     onComplete();
   }, [onComplete, onHeroRevealStart]);
 
-  // Tap or click anywhere skips straight to the hero
+  // Tap, click, or any key press skips straight to the hero
   const handleSkip = useCallback(() => {
     if (phase === 'done') return;
     finalizeTransition();
+  }, [finalizeTransition, phase]);
+
+  useEffect(() => {
+    if (phase === 'done') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Tab') return;
+      finalizeTransition();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [finalizeTransition, phase]);
 
   // Explicit Replay Intro handler

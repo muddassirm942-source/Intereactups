@@ -1,122 +1,134 @@
 /* ==========================================================================
-   InteractUp Design System Tokens (Light & Dark Themes)
-   Source of truth: interactup.in-DESIGN.md + THEME.md
+   InteractUp Design System Tokens — Deep Neutral Dark + Single Accent
+   8px spacing grid · max content width 1200px · zero purple-to-blue gradients
    ========================================================================== */
 
 :root,
-[data-theme='light'] {
-  /* Palette */
-  --color-primary: #0f172a;
-  --color-secondary: #334155;
-  --color-tertiary: #5b21b6;
-  --color-tertiary-fg: #ffffff;
-  --color-neutral: #f6f8fc;
-  --color-surface: #ffffff;
-  --color-surface-elevated: #f1f5f9;
-  --color-surface-glass: rgba(255, 255, 255, 0.86);
-  --color-on-surface: #0f172a;
-  --color-muted: #475569;
-  --color-accent: #1d4ed8;
-  --color-success: #059669;
-  --color-error: #dc2626;
-  --color-border: #cbd5e1;
-  --color-border-strong: #0f172a;
+[data-theme='dark'] {
+  /* Neutral Charcoal Surfaces (never pure #000000, never navy-purple) */
+  --color-neutral: #111113;
+  --color-surface: #18181b;
+  --color-surface-elevated: #202024;
+  --color-surface-glass: rgba(24, 24, 27, 0.86);
+
+  /* Text Hierarchy (WCAG AA >= 4.5:1) */
+  --color-primary: #f4f4f5;
+  --color-secondary: #d4d4d8;
+  --color-on-surface: #f4f4f5;
+  --color-muted: #a1a1aa;
+
+  /* Single Accent Color (Emerald) */
+  --color-tertiary: #10b981;
+  --color-tertiary-hover: #34d399;
+  --color-tertiary-fg: #09130d;
+  --color-accent: #10b981;
+  --color-success: #10b981;
+  --color-error: #f87171;
+
+  /* Single Subtle Borders */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.18);
 
   /* Button Semantic Tokens */
-  --color-btn-primary-bg: #0f172a;
-  --color-btn-primary-fg: #ffffff;
-  --color-btn-secondary-bg: #ffffff;
-  --color-btn-secondary-fg: #0f172a;
+  --color-btn-primary-bg: #10b981;
+  --color-btn-primary-fg: #09130d;
+  --color-btn-secondary-bg: transparent;
+  --color-btn-secondary-fg: #f4f4f5;
 
-  /* Atmospheric Backgrounds */
+  /* Subtle Neutral Atmospheric Light (no multi-color glow) */
   --color-bloom: radial-gradient(
-    ellipse 80% 60% at 72% 18%,
-    rgba(91, 33, 182, 0.06) 0%,
-    rgba(29, 78, 216, 0.04) 45%,
-    transparent 78%
+    ellipse 70% 50% at 72% 16%,
+    rgba(255, 255, 255, 0.04) 0%,
+    transparent 70%
   );
-  --color-grain-opacity: 0.022;
+  --color-grain-opacity: 0.025;
   --color-hero-scrim: linear-gradient(
     90deg,
-    rgba(246, 248, 252, 0.94) 0%,
-    rgba(246, 248, 252, 0.8) 54%,
-    rgba(246, 248, 252, 0.14) 100%
+    rgba(17, 17, 19, 0.52) 0%,
+    rgba(17, 17, 19, 0.22) 52%,
+    rgba(17, 17, 19, 0.04) 100%
   );
 
-  /* Architectural Cutout Elevation */
-  --border-ink: 2px solid var(--color-border-strong);
-  --shadow-cutout: 4px 4px 0px var(--color-border-strong);
-  --shadow-cutout-lg: 6px 6px 0px var(--color-border-strong);
-  --shadow-cutout-accent: 4px 4px 0px var(--color-tertiary);
+  /* Soft Architectural Elevation (no nested cutout borders) */
+  --border-ink: 1px solid var(--color-border);
+  --shadow-cutout: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --shadow-cutout-lg: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --shadow-cutout-accent: 0 16px 40px rgba(16, 185, 129, 0.16);
 }
 
-[data-theme='dark'] {
-  /* Deep Charcoal Ink (never pure #000000) */
-  --color-primary: #f8fafc;
-  --color-secondary: #cbd5e1;
-  --color-tertiary: #a78bfa;
-  --color-tertiary-fg: #0b0d12;
-  --color-neutral: #0b0d12;
-  --color-surface: #121620;
-  --color-surface-elevated: #181e2c;
-  --color-surface-glass: rgba(18, 22, 32, 0.84);
-  --color-on-surface: #f8fafc;
-  --color-muted: #94a3b8;
-  --color-accent: #60a5fa;
-  --color-success: #34d399;
-  --color-error: #f87171;
-  --color-border: #263044;
-  --color-border-strong: #475569;
+[data-theme='light'] {
+  /* Warm Neutral Light Surface */
+  --color-neutral: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #efefec;
+  --color-surface-glass: rgba(255, 255, 255, 0.88);
+
+  /* Text Hierarchy (WCAG AA >= 4.5:1) */
+  --color-primary: #141416;
+  --color-secondary: #3f3f46;
+  --color-on-surface: #141416;
+  --color-muted: #52525b;
+
+  /* Single Accent Color (Emerald calibrated for light contrast) */
+  --color-tertiary: #047857;
+  --color-tertiary-hover: #059669;
+  --color-tertiary-fg: #ffffff;
+  --color-accent: #047857;
+  --color-success: #047857;
+  --color-error: #dc2626;
+
+  /* Subtle Single Borders */
+  --color-border: rgba(20, 20, 22, 0.12);
+  --color-border-strong: rgba(20, 20, 22, 0.24);
 
   /* Button Semantic Tokens */
-  --color-btn-primary-bg: #f8fafc;
-  --color-btn-primary-fg: #0b0d12;
-  --color-btn-secondary-bg: #121620;
-  --color-btn-secondary-fg: #f8fafc;
+  --color-btn-primary-bg: #047857;
+  --color-btn-primary-fg: #ffffff;
+  --color-btn-secondary-bg: transparent;
+  --color-btn-secondary-fg: #141416;
 
-  /* Atmospheric Backgrounds */
+  /* Subtle Light Bloom */
   --color-bloom: radial-gradient(
-    ellipse 78% 60% at 75% 20%,
-    rgba(91, 33, 182, 0.16) 0%,
-    rgba(29, 78, 216, 0.11) 48%,
-    transparent 80%
+    ellipse 70% 50% at 72% 16%,
+    rgba(4, 120, 87, 0.045) 0%,
+    transparent 70%
   );
-  --color-grain-opacity: 0.03;
+  --color-grain-opacity: 0.018;
   --color-hero-scrim: linear-gradient(
     90deg,
-    rgba(11, 13, 18, 0.92) 0%,
-    rgba(11, 13, 18, 0.72) 56%,
-    rgba(11, 13, 18, 0.18) 100%
+    rgba(247, 247, 245, 0.78) 0%,
+    rgba(247, 247, 245, 0.42) 48%,
+    rgba(247, 247, 245, 0.04) 100%
   );
 
-  /* Architectural Cutout Elevation */
-  --border-ink: 2px solid var(--color-border-strong);
-  --shadow-cutout: 4px 4px 0px #05070a;
-  --shadow-cutout-lg: 6px 6px 0px #05070a;
-  --shadow-cutout-accent: 4px 4px 0px var(--color-tertiary);
+  /* Soft Elevation */
+  --border-ink: 1px solid var(--color-border);
+  --shadow-cutout: 0 10px 28px rgba(20, 20, 22, 0.08);
+  --shadow-cutout-lg: 0 20px 50px rgba(20, 20, 22, 0.1);
+  --shadow-cutout-accent: 0 14px 36px rgba(4, 120, 87, 0.14);
 }
 
 :root {
-  /* Typography */
-  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Typography: Characterful Display + Neutral Body */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   /* Radii */
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-xl: 20px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --radius-full: 9999px;
 
-  /* Spacing */
-  --space-xs: 2px;
-  --space-sm: 12px;
-  --space-md: 20px;
-  --space-lg: 24px;
-  --space-xl: 40px;
+  /* 8px Spacing Grid */
+  --space-xs: 8px;
+  --space-sm: 16px;
+  --space-md: 24px;
+  --space-lg: 32px;
+  --space-xl: 48px;
   --space-gutter: 24px;
-  --space-section: 80px;
+  --space-section: 96px;
 
   /* Motion System Tokens */
   --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
@@ -124,8 +136,8 @@
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --duration-micro: 200ms;
   --duration-theme: 300ms;
-  --duration-component: 600ms;
-  --duration-hero: 1050ms;
+  --duration-component: 400ms;
+  --duration-hero: 1200ms;
 }
 
 /* Browser surface theming */
@@ -138,7 +150,7 @@ html {
   background-color: var(--color-neutral);
   color: var(--color-on-surface);
   font-family: var(--font-body);
-  scroll-padding-top: 80px;
+  scroll-padding-top: 88px;
   caret-color: var(--color-tertiary);
   transition:
     background-color var(--duration-theme) ease,
@@ -149,6 +161,7 @@ body {
   margin: 0;
   background-color: var(--color-neutral);
   color: var(--color-on-surface);
+  font-family: var(--font-body);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -157,7 +170,6 @@ body {
     color var(--duration-theme) ease;
 }
 
-/* Theme cross-fade on themed containers without overriding transform/opacity animations */
 .theme-surface {
   transition:
     background-color var(--duration-theme) ease,
@@ -175,7 +187,6 @@ a {
   text-underline-offset: 4px;
 }
 
-/* Custom architectural scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -186,43 +197,55 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-border);
+  background: var(--color-border-strong);
   border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: var(--color-primary);
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Typography helpers matching DESIGN.md */
+/* Typography Scale */
 .type-display {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
+  font-weight: 700;
+  font-size: clamp(1.95rem, 3.1vw, 2.85rem);
   line-height: 1.08;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 .type-h2 {
   font-family: var(--font-display);
-  font-weight: 900;
-  font-size: clamp(1.75rem, 3vw, 2.25rem);
-  line-height: 1.18;
-  letter-spacing: -0.015em;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .type-h3 {
   font-family: var(--font-display);
-  font-weight: 900;
+  font-weight: 700;
   font-size: clamp(1.25rem, 2vw, 1.5rem);
   line-height: 1.24;
+  letter-spacing: -0.015em;
+}
+
+.type-h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+.type-badge {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.04em;
 }
 
 /* Subtle architectural grain overlay */
@@ -231,7 +254,6 @@ a {
   opacity: var(--color-grain-opacity);
 }
 
-/* Reduced motion utility */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

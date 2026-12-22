@@ -2,9 +2,8 @@ import { useRef, useState } from 'react';
 import gsap from 'gsap';
 import { Briefcase, CheckCircle2, MapPin } from 'lucide-react';
 import { LIVE_PROJECT_TRACKS, type LiveProjectTrack } from '../../data/interactupData';
-import { Button } from '../ui/Button';
 import { VideoSlot } from '../ui/VideoSlot';
-import { MaskRise, WordStagger } from '../motion/TextEffects';
+import { MaskRise } from '../motion/TextEffects';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 
 interface LiveProjectsSectionProps {
@@ -13,9 +12,8 @@ interface LiveProjectsSectionProps {
 }
 
 /**
- * Live Projects Section ("Hands-On Live Projects Beyond Textbooks"):
- * Implements Match Cut transition using the View Transitions API with a GSAP
- * scale-and-fade morph fallback when switching project tracks.
+ * Live Projects Section ("Hands-on live projects beyond textbooks"):
+ * Single-surface cards with sentence-case headings and Match Cut transitions.
  */
 export function LiveProjectsSection({
   onExploreTrack,
@@ -45,7 +43,7 @@ export function LiveProjectsSection({
         gsap.fromTo(
           detailRef.current,
           { opacity: 0.4, scale: 0.98, y: 8 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.45, ease: 'power3.out' }
+          { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: 'power3.out' }
         );
       }
     }
@@ -54,41 +52,41 @@ export function LiveProjectsSection({
   return (
     <section
       id="live-projects"
-      className="theme-surface relative z-10 w-full bg-[var(--color-surface)] px-5 py-20 md:px-10 lg:px-14 border-b-2 border-[var(--color-border-strong)]"
+      className="theme-surface relative z-10 w-full bg-[var(--color-neutral)] px-5 py-20 md:px-8 border-b border-[var(--color-border)]"
     >
-      <div className="mx-auto max-w-[1280px]">
+      <div className="mx-auto max-w-[1200px]">
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-          {/* Left Featured Track Preview (Match Cut target) */}
+          {/* Left Featured Track Preview */}
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 rounded-[4px] border-2 border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] px-3 py-1.5 type-badge text-[11px] uppercase text-[var(--color-primary)]">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--color-secondary)]">
                 <Briefcase className="h-3.5 w-3.5 text-[var(--color-tertiary)]" aria-hidden="true" />
-                LIVE PROJECTS &amp; REAL-WORLD EXECUTION
+                Live projects &amp; real-world execution
               </span>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-success)] bg-[var(--color-surface-elevated)] px-3 py-1 type-badge text-[11px] uppercase text-[var(--color-primary)]">
-                <MapPin className="h-3 w-3 text-[var(--color-success)]" aria-hidden="true" />
-                Pan-India Reach (45+ Cities)
+              {/* // TODO: verify stat (45+ cities) */}
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1.5 text-[12px] font-medium text-[var(--color-muted)]">
+                <MapPin className="h-3.5 w-3.5 text-[var(--color-tertiary)]" aria-hidden="true" />
+                Pan-India reach
               </span>
             </div>
 
-            <WordStagger
-              text="HANDS-ON LIVE PROJECTS BEYOND TEXTBOOKS"
-              className="mt-5 type-h2 uppercase text-[var(--color-primary)]"
-            />
+            <h2 className="mt-5 type-h2 text-[var(--color-primary)]">
+              Hands-on live projects beyond textbooks
+            </h2>
 
-            <MaskRise delay={0.1} duration={0.85}>
-              <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.6] text-[var(--color-secondary)]">
+            <MaskRise delay={0.08} duration={0.7}>
+              <p className="mt-4 max-w-[60ch] text-[16px] leading-[1.6] text-[var(--color-secondary)]">
                 Bridging academics and the real corporate world—our vetted pan-India cohorts of
                 multidisciplinary student leaders across all branches execute structured on-ground
                 assignments across Indian cities.
               </p>
             </MaskRise>
 
-            {/* Match Cut Shared Element Card */}
+            {/* Single-Surface Match Cut Card */}
             <div
               ref={detailRef}
               style={{ viewTransitionName: 'live-project-stage' }}
-              className="theme-surface mt-8 rounded-[4px] border-2 border-[var(--color-border-strong)] bg-[var(--color-surface-elevated)] p-6 shadow-[var(--shadow-cutout-lg)]"
+              className="theme-surface mt-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-[var(--shadow-cutout)]"
             >
               <div className="mb-5">
                 <VideoSlot
@@ -102,11 +100,11 @@ export function LiveProjectsSection({
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-success)] bg-[var(--color-surface)] px-3 py-1 type-badge text-[11px] text-[var(--color-primary)]">
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[var(--color-success)]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--color-surface-elevated)] px-3 py-1 text-[12px] font-medium text-[var(--color-tertiary)]">
+                  <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {activeTrack.badgeLabel}
                 </span>
-                <span className="text-[12px] font-semibold text-[var(--color-muted)]">
+                <span className="text-[12px] font-medium text-[var(--color-muted)]">
                   {activeTrack.cohortTag}
                 </span>
               </div>
@@ -120,7 +118,7 @@ export function LiveProjectsSection({
                 {activeTrack.cities.map((city) => (
                   <span
                     key={city}
-                    className="rounded-[4px] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 text-[12px] font-semibold text-[var(--color-primary)]"
+                    className="rounded-full bg-[var(--color-surface-elevated)] px-3 py-1 text-[12px] font-medium text-[var(--color-secondary)]"
                   >
                     {city}
                   </span>
@@ -128,24 +126,29 @@ export function LiveProjectsSection({
               </div>
             </div>
 
-            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button
-                variant="fast-forward"
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button
+                type="button"
                 onClick={() => onExploreTrack(activeTrack)}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[10px] bg-[var(--color-btn-primary-bg)] px-6 py-3 text-[14px] font-semibold text-[var(--color-btn-primary-fg)] transition-transform duration-150 hover:opacity-95 active:scale-[0.97] cursor-pointer"
               >
-                EXPLORE LIVE PROJECT COLLABORATIONS
-              </Button>
-              <Button variant="arrow-shift" onClick={onMeetCommittees}>
-                MEET NATIONAL COMMITTEES
-              </Button>
+                Explore live project collaborations
+              </button>
+              <button
+                type="button"
+                onClick={onMeetCommittees}
+                className="inline-flex min-h-[48px] items-center justify-center rounded-[10px] border border-[var(--color-border-strong)] px-6 py-3 text-[14px] font-semibold text-[var(--color-primary)] transition-colors hover:bg-[var(--color-surface)] active:scale-[0.97] cursor-pointer"
+              >
+                Meet national committees
+              </button>
             </div>
           </div>
 
           {/* Right Track Selector List */}
           <div className="lg:col-span-5">
-            <div className="flex items-center justify-between border-b-2 border-[var(--color-border-strong)] pb-3">
-              <h3 className="font-[Montserrat] text-[14px] font-extrabold uppercase tracking-[0.02em] text-[var(--color-primary)]">
-                Past &amp; Active Live Project Tracks
+            <div className="flex items-center justify-between border-b border-[var(--color-border)] pb-3">
+              <h3 className="text-[14px] font-semibold text-[var(--color-primary)]">
+                Past &amp; active live project tracks
               </h3>
               <span className="text-[12px] font-medium text-[var(--color-muted)]">
                 Select track
@@ -161,26 +164,26 @@ export function LiveProjectsSection({
                     role="option"
                     aria-selected={selected}
                     onClick={() => handleSelectTrack(track.id)}
-                    className={`theme-surface min-h-[68px] w-full rounded-[4px] border-2 p-4 text-left transition-all duration-200 cursor-pointer ${
+                    className={`theme-surface min-h-[68px] w-full rounded-2xl border p-4 text-left transition-all duration-200 hover:-translate-y-0.5 cursor-pointer ${
                       selected
-                        ? 'border-[var(--color-border-strong)] bg-[var(--color-surface)] shadow-[var(--shadow-cutout-accent)]'
-                        : 'border-[var(--color-border)] bg-[var(--color-surface-elevated)] hover:border-[var(--color-border-strong)] hover:bg-[var(--color-surface)]'
+                        ? 'border-[var(--color-tertiary)] bg-[var(--color-surface)] shadow-[var(--shadow-cutout)]'
+                        : 'border-[var(--color-border)] bg-[var(--color-surface)]/70 hover:border-[var(--color-border-strong)]'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <div className="font-[Montserrat] text-[15px] font-black text-[var(--color-primary)]">
+                        <div className="font-[var(--font-display)] text-[15px] font-bold text-[var(--color-primary)]">
                           {track.title}
                         </div>
-                        <div className="mt-1 text-[13px] leading-[1.4] text-[var(--color-muted)]">
+                        <div className="mt-1 text-[13px] leading-[1.45] text-[var(--color-muted)]">
                           {track.subtitle}
                         </div>
                       </div>
                       <span
-                        className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase ${
-                          track.status === 'Past Live Project'
-                            ? 'bg-[var(--color-surface)] text-[var(--color-primary)] border border-[var(--color-success)]'
-                            : 'bg-[#5B21B6]/15 text-[var(--color-tertiary)] border border-[var(--color-tertiary)]'
+                        className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                          selected
+                            ? 'bg-[var(--color-surface-elevated)] text-[var(--color-tertiary)]'
+                            : 'bg-[var(--color-surface-elevated)] text-[var(--color-muted)]'
                         }`}
                       >
                         {track.status}

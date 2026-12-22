@@ -41,25 +41,25 @@ const FLUID_FRAG = /* glsl */ `
     float poolPurple = smoothstep(1.08, 0.0, length(p - vec2(0.55 - mouseOffset.x * 0.6, -0.22 + mouseOffset.y + w2 * 0.09)));
     float poolSoft = smoothstep(1.28, 0.0, length(p - vec2(-0.2 + w3 * 0.12, -0.32 + w1 * 0.06)));
 
-    // Light theme palette
-    vec3 lightBase = vec3(0.965, 0.973, 0.988);   // #F6F8FC
-    vec3 lightMist = vec3(0.898, 0.922, 0.988);   // soft cool mist
-    vec3 blue = vec3(0.114, 0.306, 0.847);        // #1D4ED8
-    vec3 purple = vec3(0.357, 0.129, 0.714);      // #5B21B6
+    // Light theme palette (bright warm off-white after ACESFilmicToneMapping + faint single emerald tint)
+    vec3 lightBase = vec3(1.22, 1.22, 1.19);
+    vec3 lightMist = vec3(1.06, 1.10, 1.07);
+    vec3 blue = vec3(0.016, 0.471, 0.341);        // #047857 single accent
+    vec3 purple = vec3(0.063, 0.725, 0.506);      // #10B981 single accent
 
-    vec3 lightCol = mix(lightBase, lightMist, clamp(0.24 + 0.14 * w3 + poolSoft * 0.3, 0.0, 0.65));
-    lightCol = mix(lightCol, blue, poolBlue * 0.18);
-    lightCol = mix(lightCol, purple, poolPurple * 0.16);
+    vec3 lightCol = mix(lightBase, lightMist, clamp(0.22 + 0.12 * w3 + poolSoft * 0.25, 0.0, 0.55));
+    lightCol = mix(lightCol, blue, poolBlue * 0.07);
+    lightCol = mix(lightCol, purple, poolPurple * 0.05);
 
-    // Dark theme palette (deep charcoal ink, never pure #000)
-    vec3 darkBase = vec3(0.043, 0.051, 0.071);    // #0B0D12
-    vec3 darkMist = vec3(0.071, 0.086, 0.125);    // #121620
-    vec3 darkPurple = vec3(0.42, 0.21, 0.82);
-    vec3 darkBlue = vec3(0.16, 0.38, 0.88);
+    // Dark theme palette (deep neutral charcoal, never #000, never navy-purple)
+    vec3 darkBase = vec3(0.067, 0.067, 0.075);    // #111113
+    vec3 darkMist = vec3(0.094, 0.094, 0.106);    // #18181B
+    vec3 darkPurple = vec3(0.063, 0.725, 0.506);  // #10B981 subtle single accent
+    vec3 darkBlue = vec3(0.063, 0.52, 0.38);
 
-    vec3 darkCol = mix(darkBase, darkMist, clamp(0.28 + 0.18 * w3 + poolSoft * 0.36, 0.0, 0.78));
-    darkCol = mix(darkCol, darkBlue, poolBlue * 0.24);
-    darkCol = mix(darkCol, darkPurple, poolPurple * 0.22);
+    vec3 darkCol = mix(darkBase, darkMist, clamp(0.28 + 0.16 * w3 + poolSoft * 0.34, 0.0, 0.72));
+    darkCol = mix(darkCol, darkBlue, poolBlue * 0.08);
+    darkCol = mix(darkCol, darkPurple, poolPurple * 0.06);
 
     vec3 col = mix(lightCol, darkCol, uThemeMix);
 
@@ -152,12 +152,14 @@ function FluidGradientBackdrop({
  */
 function CivicSculpture({
   pointer,
+  scrollRef,
   reducedMotion,
   isDark,
   paused,
   onFirstFrame,
 }: {
   pointer: React.MutableRefObject<PointerRef>;
+  scrollRef: React.MutableRefObject<number>;
   reducedMotion: boolean;
   isDark: boolean;
   paused: boolean;
@@ -179,9 +181,9 @@ function CivicSculpture({
     const count = 180;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
-    const cBlue = new THREE.Color('#1D4ED8');
-    const cPurple = new THREE.Color('#5B21B6');
-    const cNavy = new THREE.Color('#0F172A');
+    const cBlue = new THREE.Color('#10B981');
+    const cPurple = new THREE.Color('#52525B');
+    const cNavy = new THREE.Color('#27272A');
 
     for (let i = 0; i < count; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
@@ -245,8 +247,9 @@ function CivicSculpture({
     timeRef.current += dt;
     const t = timeRef.current;
 
-    const targetX = pointer.current.y * 0.28 + Math.sin(t * 0.45) * 0.08;
-    const targetY = pointer.current.x * 0.36 + t * 0.16;
+    const scrollTurn = scrollRef.current * 0.9;
+    const targetX = pointer.current.y * 0.28 + Math.sin(t * 0.45) * 0.08 + scrollTurn * 0.35;
+    const targetY = pointer.current.x * 0.36 + t * 0.18 + scrollTurn;
 
     if (groupRef.current) {
       groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetX, 0.06);
@@ -270,8 +273,8 @@ function CivicSculpture({
     }
   });
 
-  const basePosX = isNarrow ? 0.55 : 2.05;
-  const baseScale = isNarrow ? 0.72 : 1.0;
+  const basePosX = isNarrow ? 0.35 : 0.45;
+  const baseScale = isNarrow ? 0.85 : 1.18;
 
   return (
     <group ref={groupRef} position={[basePosX, 0.05, 0]} scale={baseScale}>
@@ -279,16 +282,16 @@ function CivicSculpture({
       <mesh ref={coreRef}>
         <torusKnotGeometry args={[0.92, 0.24, 128, 24, 2, 3]} />
         <meshPhysicalMaterial
-          color="#1D4ED8"
-          emissive="#5B21B6"
-          emissiveIntensity={0.18}
-          metalness={0.35}
-          roughness={0.16}
-          clearcoat={1.0}
-          clearcoatRoughness={0.08}
-          reflectivity={0.95}
+          color="#27272A"
+          emissive="#10B981"
+          emissiveIntensity={0.14}
+          metalness={0.55}
+          roughness={0.22}
+          clearcoat={0.85}
+          clearcoatRoughness={0.14}
+          reflectivity={0.9}
           transparent
-          opacity={0.78}
+          opacity={0.88}
         />
       </mesh>
 
@@ -296,39 +299,39 @@ function CivicSculpture({
       <mesh ref={wireRef}>
         <icosahedronGeometry args={[1.65, 1]} />
         <meshStandardMaterial
-          color="#0F172A"
+          color="#52525B"
           wireframe
           transparent
-          opacity={0.18}
+          opacity={0.28}
           roughness={0.35}
         />
       </mesh>
 
-      {/* Inner civic purple orbital ring */}
+      {/* Inner single-accent orbital ring */}
       <mesh ref={innerRingRef} rotation={[Math.PI / 3, 0.4, 0]}>
-        <torusGeometry args={[2.05, 0.022, 16, 84]} />
+        <torusGeometry args={[2.05, 0.024, 16, 84]} />
         <meshPhysicalMaterial
-          color="#5B21B6"
-          emissive="#5B21B6"
+          color="#10B981"
+          emissive="#10B981"
           emissiveIntensity={0.35}
-          metalness={0.45}
-          roughness={0.18}
+          metalness={0.5}
+          roughness={0.22}
           transparent
-          opacity={0.72}
+          opacity={0.82}
         />
       </mesh>
 
-      {/* Outer royal blue orbital ring */}
+      {/* Outer neutral orbital ring */}
       <mesh ref={outerRingRef} rotation={[-Math.PI / 4, -0.35, 0]}>
-        <torusGeometry args={[2.65, 0.016, 16, 96]} />
+        <torusGeometry args={[2.65, 0.015, 16, 96]} />
         <meshPhysicalMaterial
-          color="#1D4ED8"
-          emissive="#1D4ED8"
-          emissiveIntensity={0.28}
-          metalness={0.5}
-          roughness={0.2}
+          color="#71717A"
+          emissive="#27272A"
+          emissiveIntensity={0.1}
+          metalness={0.55}
+          roughness={0.25}
           transparent
-          opacity={0.55}
+          opacity={0.42}
         />
       </mesh>
 
@@ -352,6 +355,7 @@ function CivicSculpture({
 
 interface HeroCanvas3DProps {
   pointer: React.MutableRefObject<PointerRef>;
+  scrollRef: React.MutableRefObject<number>;
   reducedMotion: boolean;
   isDark: boolean;
   paused?: boolean;
@@ -360,6 +364,7 @@ interface HeroCanvas3DProps {
 
 export default function HeroCanvas3D({
   pointer,
+  scrollRef,
   reducedMotion,
   isDark,
   paused = false,
@@ -382,11 +387,11 @@ export default function HeroCanvas3D({
           requestAnimationFrame(() => onFirstFrame?.());
         }}
       >
-        <color attach="background" args={[isDark ? '#0B0D12' : '#F6F8FC']} />
+        <color attach="background" args={[isDark ? '#111113' : '#F7F7F5']} />
         <ambientLight intensity={isDark ? 0.85 : 0.95} />
-        <directionalLight position={[5, 6, 5]} intensity={isDark ? 2.0 : 1.8} color="#FFFFFF" />
-        <directionalLight position={[-4, -2, 3]} intensity={isDark ? 1.2 : 0.9} color="#5B21B6" />
-        <pointLight position={[3, 2, 4]} intensity={isDark ? 1.7 : 1.4} color="#1D4ED8" distance={14} />
+        <directionalLight position={[5, 6, 5]} intensity={isDark ? 1.8 : 1.6} color="#FFFFFF" />
+        <directionalLight position={[-4, -2, 3]} intensity={isDark ? 0.9 : 0.6} color="#10B981" />
+        <pointLight position={[3, 2, 4]} intensity={isDark ? 1.1 : 0.8} color="#F4F4F5" distance={14} />
 
         <FluidGradientBackdrop
           pointer={pointer}
@@ -396,6 +401,7 @@ export default function HeroCanvas3D({
         />
         <CivicSculpture
           pointer={pointer}
+          scrollRef={scrollRef}
           reducedMotion={reducedMotion}
           isDark={isDark}
           paused={paused}
