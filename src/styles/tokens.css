@@ -1,0 +1,243 @@
+/* ==========================================================================
+   InteractUp Design System Tokens (Light & Dark Themes)
+   Source of truth: interactup.in-DESIGN.md + THEME.md
+   ========================================================================== */
+
+:root,
+[data-theme='light'] {
+  /* Palette */
+  --color-primary: #0f172a;
+  --color-secondary: #334155;
+  --color-tertiary: #5b21b6;
+  --color-tertiary-fg: #ffffff;
+  --color-neutral: #f6f8fc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f1f5f9;
+  --color-surface-glass: rgba(255, 255, 255, 0.86);
+  --color-on-surface: #0f172a;
+  --color-muted: #475569;
+  --color-accent: #1d4ed8;
+  --color-success: #059669;
+  --color-error: #dc2626;
+  --color-border: #cbd5e1;
+  --color-border-strong: #0f172a;
+
+  /* Button Semantic Tokens */
+  --color-btn-primary-bg: #0f172a;
+  --color-btn-primary-fg: #ffffff;
+  --color-btn-secondary-bg: #ffffff;
+  --color-btn-secondary-fg: #0f172a;
+
+  /* Atmospheric Backgrounds */
+  --color-bloom: radial-gradient(
+    ellipse 80% 60% at 72% 18%,
+    rgba(91, 33, 182, 0.06) 0%,
+    rgba(29, 78, 216, 0.04) 45%,
+    transparent 78%
+  );
+  --color-grain-opacity: 0.022;
+  --color-hero-scrim: linear-gradient(
+    90deg,
+    rgba(246, 248, 252, 0.94) 0%,
+    rgba(246, 248, 252, 0.8) 54%,
+    rgba(246, 248, 252, 0.14) 100%
+  );
+
+  /* Architectural Cutout Elevation */
+  --border-ink: 2px solid var(--color-border-strong);
+  --shadow-cutout: 4px 4px 0px var(--color-border-strong);
+  --shadow-cutout-lg: 6px 6px 0px var(--color-border-strong);
+  --shadow-cutout-accent: 4px 4px 0px var(--color-tertiary);
+}
+
+[data-theme='dark'] {
+  /* Deep Charcoal Ink (never pure #000000) */
+  --color-primary: #f8fafc;
+  --color-secondary: #cbd5e1;
+  --color-tertiary: #a78bfa;
+  --color-tertiary-fg: #0b0d12;
+  --color-neutral: #0b0d12;
+  --color-surface: #121620;
+  --color-surface-elevated: #181e2c;
+  --color-surface-glass: rgba(18, 22, 32, 0.84);
+  --color-on-surface: #f8fafc;
+  --color-muted: #94a3b8;
+  --color-accent: #60a5fa;
+  --color-success: #34d399;
+  --color-error: #f87171;
+  --color-border: #263044;
+  --color-border-strong: #475569;
+
+  /* Button Semantic Tokens */
+  --color-btn-primary-bg: #f8fafc;
+  --color-btn-primary-fg: #0b0d12;
+  --color-btn-secondary-bg: #121620;
+  --color-btn-secondary-fg: #f8fafc;
+
+  /* Atmospheric Backgrounds */
+  --color-bloom: radial-gradient(
+    ellipse 78% 60% at 75% 20%,
+    rgba(91, 33, 182, 0.16) 0%,
+    rgba(29, 78, 216, 0.11) 48%,
+    transparent 80%
+  );
+  --color-grain-opacity: 0.03;
+  --color-hero-scrim: linear-gradient(
+    90deg,
+    rgba(11, 13, 18, 0.92) 0%,
+    rgba(11, 13, 18, 0.72) 56%,
+    rgba(11, 13, 18, 0.18) 100%
+  );
+
+  /* Architectural Cutout Elevation */
+  --border-ink: 2px solid var(--color-border-strong);
+  --shadow-cutout: 4px 4px 0px #05070a;
+  --shadow-cutout-lg: 6px 6px 0px #05070a;
+  --shadow-cutout-accent: 4px 4px 0px var(--color-tertiary);
+}
+
+:root {
+  /* Typography */
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Spacing */
+  --space-xs: 2px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-gutter: 24px;
+  --space-section: 80px;
+
+  /* Motion System Tokens */
+  --ease-reveal: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-morph: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-micro: 200ms;
+  --duration-theme: 300ms;
+  --duration-component: 600ms;
+  --duration-hero: 1050ms;
+}
+
+/* Browser surface theming */
+::selection {
+  background-color: var(--color-tertiary);
+  color: var(--color-tertiary-fg);
+}
+
+html {
+  background-color: var(--color-neutral);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+  scroll-padding-top: 80px;
+  caret-color: var(--color-tertiary);
+  transition:
+    background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-neutral);
+  color: var(--color-on-surface);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition:
+    background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease;
+}
+
+/* Theme cross-fade on themed containers without overriding transform/opacity animations */
+.theme-surface {
+  transition:
+    background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease,
+    border-color var(--duration-theme) ease,
+    box-shadow var(--duration-theme) ease;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tertiary);
+  outline-offset: 3px;
+}
+
+a {
+  text-underline-offset: 4px;
+}
+
+/* Custom architectural scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-neutral);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Typography helpers matching DESIGN.md */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.125rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.24;
+  letter-spacing: -0.01em;
+}
+
+/* Subtle architectural grain overlay */
+.bg-grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: var(--color-grain-opacity);
+}
+
+/* Reduced motion utility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

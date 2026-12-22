@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "lenis/dist/lenis.css";
+@import "./styles/tokens.css";
+
+@layer base {
+  button,
+  [role="button"],
+  a {
+    touch-action: manipulation;
+  }
+}
+
+/* View Transitions API match-cut helpers */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 500ms;
+  animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Pixel-dissolve button pattern */
+.btn-pixel-grid {
+  background-image: radial-gradient(var(--color-tertiary) 1.5px, transparent 1.5px);
+  background-size: 6px 6px;
+}
+
+/* Kinetic underline highlight like InteractUp's crisp accent underline */
+.ink-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.ink-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 3px;
+  background-color: var(--color-tertiary);
+  border-radius: 1px;
+}

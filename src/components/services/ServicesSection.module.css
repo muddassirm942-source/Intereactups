@@ -1,0 +1,244 @@
+.section {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-neutral);
+  color: var(--color-on-surface);
+  border-bottom: 2px solid var(--color-border-strong);
+  overflow-x: clip;
+  transition:
+    background-color var(--duration-theme) ease,
+    color var(--duration-theme) ease;
+}
+
+.stickyColumn {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .stickyColumn {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+}
+
+.displayHeading {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2.85rem, 5.8vw, 5.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  color: var(--color-primary);
+}
+
+[data-theme='dark'] .displayHeading {
+  color: var(--color-tertiary);
+}
+
+.row {
+  border-top: 1px solid var(--color-border);
+  transition: border-color var(--duration-theme) ease;
+}
+
+.row:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.rowTrigger {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 8px;
+  text-align: left;
+  background: transparent;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.rowTrigger:focus-visible {
+  outline: 2px solid var(--color-tertiary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.rowIndex {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--color-tertiary);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.5ch;
+}
+
+.openIndicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  transition: color 300ms ease;
+}
+
+.openIndicator[data-open='true'] {
+  color: var(--color-tertiary);
+}
+
+.openGlyph {
+  display: inline-block;
+  transition: transform 420ms var(--ease-reveal);
+}
+
+.openIndicator[data-open='true'] .openGlyph {
+  transform: rotate(45deg);
+}
+
+/* Accordion panel expansion (GPU-friendly opacity + clip + grid row) */
+.panelShell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 500ms var(--ease-reveal),
+    opacity 320ms ease;
+}
+
+.panelShell[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 700ms var(--ease-reveal),
+    opacity 450ms ease;
+}
+
+.panelInner {
+  overflow: hidden;
+}
+
+/* Horizontal desktop expansion of image + description */
+.desktopSplit {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 4px 8px 28px;
+}
+
+@media (min-width: 768px) {
+  .desktopSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: start;
+    gap: 28px;
+  }
+}
+
+.imagePane {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0.92);
+  opacity: 0;
+  transition:
+    transform 500ms var(--ease-reveal),
+    opacity 350ms ease;
+}
+
+.panelShell[data-open='true'] .imagePane {
+  transform: scaleX(1);
+  opacity: 1;
+  transition:
+    transform 700ms var(--ease-reveal),
+    opacity 500ms ease;
+}
+
+.titleMask {
+  overflow: hidden;
+}
+
+.titleRise {
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform 450ms var(--ease-reveal),
+    opacity 300ms ease;
+}
+
+.panelShell[data-open='true'] .titleRise {
+  transform: translateY(0);
+  opacity: 1;
+  transition:
+    transform 600ms var(--ease-reveal),
+    opacity 400ms ease;
+}
+
+/* Description fades in after image is 80% revealed (~720ms) */
+.descriptionReveal {
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 260ms ease,
+    transform 260ms ease;
+}
+
+.panelShell[data-open='true'] .descriptionReveal {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 380ms ease 720ms,
+    transform 380ms var(--ease-reveal) 720ms;
+}
+
+/* Tier B: Slow horizontal marquee strip */
+.marqueeWrap {
+  overflow: hidden;
+  border-top: 1px solid var(--color-border);
+  padding: 18px 0;
+  user-select: none;
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  gap: 48px;
+  opacity: 0.08;
+  animation: marqueeScroll 36s linear infinite;
+}
+
+.marqueeWrap:hover .marqueeTrack {
+  animation-play-state: paused;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panelShell,
+  .panelShell[data-open='true'],
+  .imagePane,
+  .panelShell[data-open='true'] .imagePane,
+  .titleRise,
+  .panelShell[data-open='true'] .titleRise,
+  .descriptionReveal,
+  .panelShell[data-open='true'] .descriptionReveal,
+  .openGlyph {
+    transition: opacity 200ms ease !important;
+    transform: none !important;
+  }
+
+  .marqueeTrack {
+    animation: none !important;
+  }
+}
